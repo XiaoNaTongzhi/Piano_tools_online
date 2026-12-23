@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎹 Бери Играй</title>
+
+  <!-- Nunito: округлый шрифт с полноценной кириллицей -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #0f1115;
+      --card: #1a1d24;
+      --card-hover: #232732;
+      --text: #e6e8ee;
+      --muted: #9aa3b2;
+      --accent: #6ea8fe;
+      --border: #2a2f3a;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Nunito", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 72px 20px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 40px;
+      max-width: 640px;
+    }
+
+    h1 {
+      font-family: "Nunito", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 2rem;
+      margin: 0 0 12px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    header p {
+      color: var(--muted);
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+      width: 100%;
+      max-width: 900px;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 24px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      text-decoration: none;
+      color: inherit;
+      transition: background 0.15s ease, transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .card:hover {
+      background: var(--card-hover);
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .card .num {
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .card h2 {
+      font-size: 1.15rem;
+      margin: 0;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .card p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .card .arrow {
+      margin-top: auto;
+      font-size: 0.85rem;
+      color: var(--accent);
+      padding-top: 8px;
+    }
+
+    footer {
+      margin-top: 48px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🎹 Бери Играй</h1>
+    <p>Четыре версии онлайн-пианино: две на чистом синтезе (pico-piano-synth), две на сэмплах рояля (smplr) — в двух диапазонах. Играйте мышью, касанием или с клавиатуры.</p>
+  </header>
+
+  <main class="grid">
+
+    <a class="card" href="piano.html?range=higher&audio=synth&title=Синтез · B2 — F7">
+      <span class="num">Вариант 1</span>
+      <h2>Синтез · B2 — F7</h2>
+      <p>Чистый синтез без внешних файлов. Мгновенная загрузка, диапазон от си большой октавы.</p>
+      <span class="arrow">Открыть →</span>
+    </a>
+
+    <a class="card" href="piano.html?range=lower&audio=synth&title=Синтез · B1 — F6">
+      <span class="num">Вариант 2</span>
+      <h2>Синтез · B1 — F6</h2>
+      <p>Синтез на октаву ниже — от си контр-октавы.</p>
+      <span class="arrow">Открыть →</span>
+    </a>
+
+    <a class="card" href="piano.html?range=higher&audio=smplr&title=Живой звук · B2 — F7">
+      <span class="num">Вариант 3</span>
+      <h2>Живой звук · B2 — F7</h2>
+      <p>Сэмплы рояля Steinway. Диапазон от си большой октавы.</p>
+      <span class="arrow">Открыть →</span>
+    </a>
+
+    <a class="card" href="piano.html?range=lower&audio=smplr&title=Живой звук · B1 — F6">
+      <span class="num">Вариант 4</span>
+      <h2>Живой звук · B1 — F6</h2>
+      <p>Сэмплы рояля Steinway на октаву ниже — от си контр-октавы.</p>
+      <span class="arrow">Открыть →</span>
+    </a>
+
+  </main>
+
+  <footer>
+    <p>Исходный код на <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a> · Работает офлайн после загрузки</p>
+  </footer>
+
+</body>
+</html>

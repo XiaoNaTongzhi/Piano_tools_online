@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Онлайн-пианино</title>
+<link rel="stylesheet" href="piano.css">
+<link rel="stylesheet" href="piano-color.css">
+</head>
+<body>
+  <h1 id="heading">Онлайн-пианино</h1>
+  <div class="toolbar">
+    <button id="toggleNotes" class="icon-btn" type="button" data-tooltip="Ноты" aria-label="Ноты">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 18V5l12-2v13"/>
+        <circle cx="6" cy="18" r="3"/>
+        <circle cx="18" cy="16" r="3"/>
+      </svg>
+    </button>
+
+    <button id="toggleHints" class="icon-btn active" type="button" data-tooltip="Значки клавиатуры" aria-label="Значки клавиатуры">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="6" width="20" height="12" rx="2"/>
+        <path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"/>
+      </svg>
+    </button>
+
+    <button id="toggleColor" class="icon-btn" type="button" data-tooltip="Цвет" aria-label="Цвет">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2a10 10 0 0 0 0 20 2 2 0 0 0 2-2v-1a2 2 0 0 1 2-2h3a3 3 0 0 0 3-3A10 10 0 0 0 12 2Z"/>
+        <circle cx="7.5" cy="10.5" r="1.5" fill="currentColor"/>
+        <circle cx="12" cy="7.5" r="1.5" fill="currentColor"/>
+        <circle cx="16.5" cy="10.5" r="1.5" fill="currentColor"/>
+      </svg>
+    </button>
+
+    <button id="toggleBrush" class="icon-btn" type="button" data-tooltip="Выделение" aria-label="Выделение">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18.37 2.63 14 7l-1.59-1.59a2 2 0 0 0-2.82 0L8 7l9 9 1.59-1.59a2 2 0 0 0 0-2.82L17 10l4.37-4.37a2.12 2.12 0 1 0-3-3Z"/>
+        <path d="M9 8c-2 3-4 3.5-7 4l8 10c2-1 6-5 6-7"/>
+        <path d="M14.5 17.5 4.5 15"/>
+      </svg>
+    </button>
+  </div>
+  <div id="status">Загрузка…</div>
+
+  <div class="row-wrap">
+    <div class="row-title" id="title1">Клавиатура 1</div>
+    <div class="keyboard" id="kb1"></div>
+  </div>
+
+  <div class="row-wrap">
+    <div class="row-title" id="title2">Клавиатура 2</div>
+    <div class="keyboard" id="kb2"></div>
+  </div>
+
+  <div class="home-wrap">
+    <a class="home-link" href="index.html">← На главную</a>
+  </div>
+
+<script>
+  // Параметры из URL
+  const params = new URLSearchParams(location.search);
+  const range = params.get("range") || "higher";
+  const audio = params.get("audio") || "synth";
+  const title = params.get("title") || "Онлайн-пианино";
+
+  document.body.dataset.range = range;
+  document.title = title;
+  document.getElementById("heading").textContent = title;
+
+  // Заголовки клавиатур
+  const isLower = range === "lower";
+  document.getElementById("title1").textContent = isLower
+    ? "Клавиатура 1 (B1 — F4)"
+    : "Клавиатура 1 (B2 — F5)";
+  document.getElementById("title2").textContent = isLower
+    ? "Клавиатура 2 (F4 — F6)"
+    : "Клавиатура 2 (F5 — F7)";
+
+  // Динамическая загрузка аудио-модуля
+  function loadAudio(src) {
+    const s = document.createElement("script");
+    s.type = "module";
+    s.src = src;
+    document.body.appendChild(s);
+  }
+
+  if (audio === "smplr") {
+    loadAudio("audio-smplr.js");
+  } else {
+    // synth: сначала библиотека pico-piano-synth, потом audio-synth.js
+    const s = document.createElement("script");
+    s.src = "https://unpkg.com/pico-piano-synth@0.4.1/dist/piano-synth-embedded.min.js";
+    s.onload = () => loadAudio("audio-synth.js");
+    document.body.appendChild(s);
+  }
+</script>
+
+<script src="piano.js"></script>
+<script src="piano-color.js"></script>
+<script src="piano-brush.js"></script>
+</body>
+</html>
