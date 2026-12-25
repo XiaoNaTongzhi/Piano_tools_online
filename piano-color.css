@@ -12,23 +12,6 @@
 
 /* Темы: значения переменных */
 
-
-/* Йогурт */
-body.theme-yogurt {
-  --tone-a-bg: rgb(242, 215, 242);
-  --tone-b-bg: rgb(225, 205, 245);
-  --tone-a-marked: rgb(200, 100, 160);
-  --tone-b-marked: rgb(85, 55, 130);
-}
-
-/* Кофейная (светлее)*/
-body.theme-coffee {
-  --tone-a-bg: rgb(240, 222, 200);
-  --tone-b-bg: rgb(228, 200, 168);
-  --tone-a-marked: rgb(160, 110, 70);
-  --tone-b-marked: rgb(90, 55, 35);
-}
-
 /* Жёлто-сиреневая (светлее)*/
 body.theme-yellow {
   --tone-a-bg: rgb(215, 200, 255);
@@ -36,6 +19,32 @@ body.theme-yellow {
   --tone-a-marked: rgb(140, 100, 240);
   --tone-b-marked: rgb(255, 245, 20);
 }
+
+
+/* Йогурт ++*/
+body.theme-yogurt {
+  --tone-a-bg: rgb(255, 224, 255);
+  --tone-b-bg: rgb(209, 197, 234);
+  --tone-a-marked: rgb(200, 100, 160);
+  --tone-b-marked: rgb(85, 55, 130);
+}
+
+
+/* Кофейная (светлее)++*/
+body.theme-coffee {
+  --tone-a-bg: rgb(255, 237, 216);
+  --tone-b-bg: rgb(222, 194, 160);
+  --tone-a-marked: rgb(160, 110, 70);
+  --tone-b-marked: rgb(90, 55, 35);
+}
+
+body.theme-coffee {
+  --tone-a-bg: rgb(255, 237, 216);
+  --tone-b-bg: rgb(222, 194, 160);
+  --tone-a-marked: rgb(160, 110, 70);
+  --tone-b-marked: rgb(89, 51, 31);
+}
+
 
 /* Базовые (невыделенные) */
 .key.tone-a::before { background: var(--tone-a-bg); }
@@ -45,14 +54,15 @@ body.theme-yellow {
 .key.tone-a.marked::before { background: var(--tone-a-marked); }
 .key.tone-b.marked::before { background: var(--tone-b-marked); }
 
-/* Нажатие — слой исчезает, виден серый фон клавиши */
-.key.tone-a:active::before,
-.key.tone-a.active::before,
-.key.tone-b:active::before,
-.key.tone-b.active::before,
-.key.tone-a.marked:active::before,
-.key.tone-a.marked.active::before,
-.key.tone-b.marked:active::before,
-.key.tone-b.marked.active::before {
-  background: transparent;
+
+/* Нажатие — темнеет (только вне режима «Кисть») */
+body:not(.mark-mode) .key.tone-a:active::before,
+body:not(.mark-mode) .key.tone-a.active::before,
+body:not(.mark-mode) .key.tone-b:active::before,
+body:not(.mark-mode) .key.tone-b.active::before,
+body:not(.mark-mode) .key.tone-a.marked:active::before,
+body:not(.mark-mode) .key.tone-a.marked.active::before,
+body:not(.mark-mode) .key.tone-b.marked:active::before,
+body:not(.mark-mode) .key.tone-b.marked.active::before {
+  filter: brightness(0.80);
 }

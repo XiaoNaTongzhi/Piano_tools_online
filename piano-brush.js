@@ -12,8 +12,10 @@
 
   let markMode = false;
 
+
   function setMarkMode(on) {
     markMode = on;
+    document.body.classList.toggle("mark-mode", on);   
     const btn = document.getElementById("toggleBrush");
     if (btn) btn.classList.toggle("active", on);
   }
