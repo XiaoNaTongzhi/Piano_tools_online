@@ -37,6 +37,15 @@ body.theme-yellow {
   --tone-b-marked: rgb(255, 245, 20);
 }
 
+
+/* Базовые (заметно цветные) */
+.key.tone-a::before { background: rgb(200, 185, 245); }
+.key.tone-b::before { background: rgb(245, 242, 155); }
+
+/* Выделенные (заметно насыщеннее) */
+.key.tone-a.marked::before { background: rgb(140, 100, 240); }
+.key.tone-b.marked::before { background: rgb(255, 245, 20); }
+
 body.theme-coffee {
   --tone-a-bg: rgb(255, 237, 216);
   --tone-b-bg: rgb(222, 194, 160);
@@ -54,14 +63,22 @@ body.theme-coffee {
 .key.tone-b.marked::before { background: var(--tone-b-marked); }
 
 
-/* Нажатие — темнеет (только вне режима «Кисть») */
-body:not(.mark-mode) .key.tone-a:active::before,
-body:not(.mark-mode) .key.tone-a.active::before,
-body:not(.mark-mode) .key.tone-b:active::before,
-body:not(.mark-mode) .key.tone-b.active::before,
-body:not(.mark-mode) .key.tone-a.marked:active::before,
-body:not(.mark-mode) .key.tone-a.marked.active::before,
-body:not(.mark-mode) .key.tone-b.marked:active::before,
-body:not(.mark-mode) .key.tone-b.marked.active::before {
+/* Фильтр при нажатии — всегда */
+.key.tone-a:active::before,
+.key.tone-a.active::before,
+.key.tone-b:active::before,
+.key.tone-b.active::before,
+.key.tone-a.marked:active::before,
+.key.tone-a.marked.active::before,
+.key.tone-b.marked:active::before,
+.key.tone-b.marked.active::before {
   filter: brightness(0.80);
+}
+
+/* В режиме «Кисть» — отменить фильтр только для мыши (псевдокласс :active) */
+body.mark-mode .key.tone-a:active::before,
+body.mark-mode .key.tone-b:active::before,
+body.mark-mode .key.tone-a.marked:active::before,
+body.mark-mode .key.tone-b.marked:active::before {
+  filter: none;
 }
