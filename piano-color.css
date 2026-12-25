@@ -12,14 +12,6 @@
 
 /* Темы: значения переменных */
 
-/* Жёлто-сиреневая (светлее)*/
-body.theme-yellow {
-  --tone-a-bg: rgb(215, 200, 255);
-  --tone-b-bg: rgb(255, 255, 170);
-  --tone-a-marked: rgb(140, 100, 240);
-  --tone-b-marked: rgb(255, 245, 20);
-}
-
 
 /* Йогурт ++*/
 body.theme-yogurt {
@@ -29,13 +21,20 @@ body.theme-yogurt {
   --tone-b-marked: rgb(85, 55, 130);
 }
 
-
 /* Кофейная (светлее)++*/
 body.theme-coffee {
   --tone-a-bg: rgb(255, 237, 216);
   --tone-b-bg: rgb(222, 194, 160);
   --tone-a-marked: rgb(160, 110, 70);
   --tone-b-marked: rgb(90, 55, 35);
+}
+
+/* Жёлто-сиреневая (светлее)*/
+body.theme-yellow {
+  --tone-a-bg: rgb(215, 200, 255);
+  --tone-b-bg: rgb(255, 255, 170);
+  --tone-a-marked: rgb(140, 100, 240);
+  --tone-b-marked: rgb(255, 245, 20);
 }
 
 body.theme-coffee {

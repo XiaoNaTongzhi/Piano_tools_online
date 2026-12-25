@@ -41,9 +41,9 @@
 
 
   const themes = [
-    { id: "theme-yellow", label: "Жёлто-сиреневая" }, 
     { id: "theme-yogurt", label: "Йогурт" },
-    { id: "theme-coffee", label: "Кофейная" },      
+    { id: "theme-coffee", label: "Кофейная" },  
+    { id: "theme-yellow", label: "Жёлтый ирис" },     
   ];
 //    { id: "theme-chocolate", label: "Шоколад" },
 //    { id: "theme-purple", label: "Пурпурная" },
