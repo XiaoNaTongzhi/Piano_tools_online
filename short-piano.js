@@ -128,12 +128,13 @@
   if (layoutName === "ansi") {
     ROW1_BASE = ANSI_ROW1;
     ROW2_BASE = ANSI_ROW2;
-    // Delete → A#3 (как Backspace), подпись остаётся ⌫
-    extraCodeToNote = { Delete: "A#" + (3 + octaveShift) };
+    extraCodeToNote = {
+      Delete: "A#" + (3 + octaveShift),
+      ControlLeft: "B" + (3 + octaveShift),
+    };
   } else {
     ROW1_BASE = ISO_ROW1;
     ROW2_BASE = ISO_ROW2;
-    // Скрытый ShiftLeft → B3 (как Enter)
     extraCodeToNote = { ShiftLeft: "B" + (3 + octaveShift) };
   }
 
