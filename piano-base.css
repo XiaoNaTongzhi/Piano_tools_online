@@ -158,8 +158,17 @@ body.hide-hints .key .hint { display: none; }
   justify-content: center;
   margin-top: 8px;
 }
+
 .keys-image img {
   max-width: 100%;
   height: auto;
   display: block;
+}
+
+.keys-image {
+  display: block;
+  width: 0;
+  min-width: 100%;
+  height: auto;
+  margin-top: 40px;
 }
